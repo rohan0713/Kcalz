@@ -35,6 +35,8 @@ import com.social.kcalz.ui.theme.CreamBg
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
+    onLogMealClick: () -> Unit = {},
+    onAskKazeClick: () -> Unit = {},
     viewModel: DashboardViewModel = remember { DashboardViewModel() }
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -71,8 +73,8 @@ fun HomeScreen(
                             }
 
                             QuickActionsRow(
-                                onLogMealClick = { },
-                                onAskKazeClick = { }
+                                onLogMealClick = onLogMealClick,
+                                onAskKazeClick = onAskKazeClick
                             )
 
                             uiState.hydration?.let { hydrationData ->
@@ -90,7 +92,7 @@ fun HomeScreen(
                             uiState.kazeRecommendation?.let { recommendation ->
                                 KazeSuggestionCard(
                                     recommendation = recommendation,
-                                    onCardClick = { }
+                                    onCardClick = onAskKazeClick
                                 )
                             }
 
