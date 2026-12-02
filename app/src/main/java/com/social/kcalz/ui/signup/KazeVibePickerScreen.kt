@@ -40,6 +40,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.social.kcalz.R
+import com.social.kcalz.domain.model.defaultKazePersonas
 import com.social.kcalz.ui.theme.BlueLight
 import com.social.kcalz.ui.theme.BluePrimary
 import com.social.kcalz.ui.theme.KcalzTheme
@@ -49,45 +50,11 @@ import com.social.kcalz.ui.theme.NavyMuted
 import com.social.kcalz.ui.theme.NavySurface
 import com.social.kcalz.ui.theme.TextMuted
 
-data class KazePersona(
-    val id: String,
-    val name: String,
-    val tag: String,
-    val quote: String,
-)
-
-val kazePersonas = listOf(
-    KazePersona(
-        id = "gen_z",
-        name = "Gen Z bestie",
-        tag = "Under 24",
-        quote = "bro your macros today are actually elite fr fr",
-    ),
-    KazePersona(
-        id = "diva",
-        name = "Diva / savage queen",
-        tag = "Under 24 · female",
-        quote = "not you logging that cookie sis, we talked about this",
-    ),
-    KazePersona(
-        id = "millennial",
-        name = "Millennial friend",
-        tag = "25–35 · your match",
-        quote = "solid lunch, macros looking really balanced today",
-    ),
-    KazePersona(
-        id = "mentor",
-        name = "Wise mentor",
-        tag = "35+",
-        quote = "consistency over perfection. you're doing great.",
-    ),
-)
-
 @Composable
 fun KazeVibePickerScreen(
     modifier: Modifier = Modifier,
     onFinishSetup: () -> Unit = {},
-    onBackClick: () -> Unit = {},
+    onBackClick: () -> Unit = {}
 ) {
     var selectedPersonaId by remember { mutableStateOf("millennial") }
 
@@ -96,9 +63,8 @@ fun KazeVibePickerScreen(
             .fillMaxSize()
             .background(NavyBg)
             .statusBarsPadding()
-            .navigationBarsPadding(),
+            .navigationBarsPadding()
     ) {
-        // Navigation Header
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -124,7 +90,6 @@ fun KazeVibePickerScreen(
             )
         }
 
-        // Main Content
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -133,7 +98,6 @@ fun KazeVibePickerScreen(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Vibe Introduction
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
                     modifier = Modifier
@@ -167,9 +131,8 @@ fun KazeVibePickerScreen(
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            // Personas List
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                kazePersonas.forEach { persona ->
+                defaultKazePersonas.forEach { persona ->
                     val isSelected = selectedPersonaId == persona.id
 
                     Row(
@@ -217,7 +180,6 @@ fun KazeVibePickerScreen(
                             )
                         }
 
-                        // Selection Radio Control
                         Box(
                             modifier = Modifier
                                 .size(16.dp)
@@ -233,7 +195,6 @@ fun KazeVibePickerScreen(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Footer Section
             Text(
                 text = "Change your vibe anytime in Profile.",
                 color = TextMuted,

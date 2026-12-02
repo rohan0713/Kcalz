@@ -22,7 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.social.kcalz.data.model.MealItem
+import com.social.kcalz.domain.model.MealItem
 import com.social.kcalz.ui.theme.BlueMid
 import com.social.kcalz.ui.theme.CreamBorder
 import com.social.kcalz.ui.theme.CreamSurface
@@ -32,14 +32,13 @@ import com.social.kcalz.ui.theme.TextMuted
 @Composable
 fun TodaysLogSection(
     meals: List<MealItem>,
-    onViewAllClick: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onViewAllClick: () -> Unit = {}
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        // Section Header
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -60,7 +59,6 @@ fun TodaysLogSection(
             )
         }
 
-        // Logged Meal Items
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             meals.forEach { meal ->
                 MealCard(meal = meal)
@@ -80,7 +78,6 @@ private fun MealCard(meal: MealItem) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Food Icon Box
         Box(
             modifier = Modifier
                 .size(32.dp)
@@ -95,7 +92,6 @@ private fun MealCard(meal: MealItem) {
             )
         }
 
-        // Meal details
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(3.dp)
@@ -114,7 +110,6 @@ private fun MealCard(meal: MealItem) {
             )
         }
 
-        // Energy (kcal)
         Column(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(2.dp)

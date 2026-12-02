@@ -21,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.social.kcalz.R
-import com.social.kcalz.data.model.UserProfile
+import com.social.kcalz.domain.model.UserProfile
 import com.social.kcalz.ui.theme.BluePrimary
 import com.social.kcalz.ui.theme.CreamBorder
 import com.social.kcalz.ui.theme.NavyDark
@@ -39,7 +39,6 @@ fun GreetingHeader(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // User Avatar Circle
         Box(
             modifier = Modifier
                 .size(34.dp)
@@ -55,7 +54,6 @@ fun GreetingHeader(
             )
         }
 
-        // Greeting Info
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -74,7 +72,6 @@ fun GreetingHeader(
             )
         }
 
-        // Streak Flame Badge
         Row(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically

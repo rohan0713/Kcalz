@@ -1,28 +1,17 @@
 package com.social.kcalz.data.repository
 
 import com.social.kcalz.R
-import com.social.kcalz.data.model.DailyFuel
-import com.social.kcalz.data.model.HydrationData
-import com.social.kcalz.data.model.KazeRecommendation
-import com.social.kcalz.data.model.MacroNutrient
-import com.social.kcalz.data.model.MealItem
-import com.social.kcalz.data.model.UserProfile
+import com.social.kcalz.domain.model.DailyFuel
+import com.social.kcalz.domain.model.HydrationData
+import com.social.kcalz.domain.model.KazeRecommendation
+import com.social.kcalz.domain.model.MacroNutrient
+import com.social.kcalz.domain.model.MealItem
+import com.social.kcalz.domain.model.UserProfile
+import com.social.kcalz.domain.repository.DashboardRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-
-interface DashboardRepository {
-    fun getUserProfile(): Flow<UserProfile>
-    fun getDailyFuel(): Flow<DailyFuel>
-    fun getHydrationData(): Flow<HydrationData>
-    fun getLoggedMeals(): Flow<List<MealItem>>
-    fun getKazeRecommendation(): Flow<KazeRecommendation>
-
-    fun incrementWater()
-    fun logMeal(meal: MealItem)
-    fun updateVibe(vibeId: String)
-}
 
 class DashboardRepositoryImpl : DashboardRepository {
 

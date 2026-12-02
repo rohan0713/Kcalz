@@ -1,4 +1,4 @@
-package com.social.kcalz.data.model
+package com.social.kcalz.domain.model
 
 data class MacroNutrient(
     val name: String,
@@ -45,4 +45,38 @@ data class UserProfile(
     val greetingDateText: String,
     val streakDays: Int,
     val selectedVibeId: String
+)
+
+data class KazePersona(
+    val id: String,
+    val name: String,
+    val tag: String,
+    val quote: String
+)
+
+val defaultKazePersonas = listOf(
+    KazePersona(
+        id = "gen_z",
+        name = "Gen Z bestie",
+        tag = "Under 24",
+        quote = "bro your macros today are actually elite fr fr"
+    ),
+    KazePersona(
+        id = "diva",
+        name = "Diva / savage queen",
+        tag = "Under 24 · female",
+        quote = "not you logging that cookie sis, we talked about this"
+    ),
+    KazePersona(
+        id = "millennial",
+        name = "Millennial friend",
+        tag = "25–35 · your match",
+        quote = "solid lunch, macros looking really balanced today"
+    ),
+    KazePersona(
+        id = "mentor",
+        name = "Wise mentor",
+        tag = "35+",
+        quote = "consistency over perfection. you're doing great."
+    )
 )

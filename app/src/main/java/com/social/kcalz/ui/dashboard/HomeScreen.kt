@@ -46,7 +46,6 @@ fun HomeScreen(
             .background(CreamBg)
             .statusBarsPadding()
     ) {
-        // Tab Content Area
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -59,7 +58,6 @@ fun HomeScreen(
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState())
                     ) {
-                        // Greeting Header
                         uiState.userProfile?.let { profile ->
                             GreetingHeader(userProfile = profile)
                         }
@@ -68,18 +66,15 @@ fun HomeScreen(
                             modifier = Modifier.padding(horizontal = 16.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            // Calorie Ring / Daily Fuel Card
                             uiState.dailyFuel?.let { fuel ->
                                 CalorieRingCard(dailyFuel = fuel)
                             }
 
-                            // Quick Actions (Log meal / Ask Kaze)
                             QuickActionsRow(
                                 onLogMealClick = { },
                                 onAskKazeClick = { }
                             )
 
-                            // Hydration Card
                             uiState.hydration?.let { hydrationData ->
                                 HydrationCard(
                                     hydrationData = hydrationData,
@@ -87,13 +82,11 @@ fun HomeScreen(
                                 )
                             }
 
-                            // Today's Log Section
                             TodaysLogSection(
                                 meals = uiState.loggedMeals,
                                 onViewAllClick = { }
                             )
 
-                            // Kaze Dinner Suggestion Card
                             uiState.kazeRecommendation?.let { recommendation ->
                                 KazeSuggestionCard(
                                     recommendation = recommendation,
@@ -125,7 +118,6 @@ fun HomeScreen(
             }
         }
 
-        // Bottom Navigation Bar
         KcalzBottomBar(
             currentTab = currentTab,
             onTabSelected = { selectedTab -> currentTab = selectedTab }

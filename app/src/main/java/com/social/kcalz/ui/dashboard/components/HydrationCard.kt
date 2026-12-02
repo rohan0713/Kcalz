@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.social.kcalz.R
-import com.social.kcalz.data.model.HydrationData
+import com.social.kcalz.domain.model.HydrationData
 import com.social.kcalz.ui.theme.BluePrimary
 import com.social.kcalz.ui.theme.CreamBorder
 import com.social.kcalz.ui.theme.CreamSurface
@@ -70,7 +70,6 @@ fun HydrationCard(
             }
         }
 
-        // Add Water Button
         Box(
             modifier = Modifier
                 .size(30.dp)

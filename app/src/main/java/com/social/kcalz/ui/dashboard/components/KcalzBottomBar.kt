@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Divider
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -77,7 +76,6 @@ fun KcalzBottomBar(
                         letterSpacing = 0.5.sp
                     )
 
-                    // Active indicator dot
                     Box(
                         modifier = Modifier
                             .size(4.dp)

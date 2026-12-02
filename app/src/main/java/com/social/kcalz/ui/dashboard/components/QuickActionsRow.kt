@@ -37,7 +37,6 @@ fun QuickActionsRow(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Log Meal Button (Primary Dark)
         Row(
             modifier = Modifier
                 .weight(1f)
@@ -64,7 +63,6 @@ fun QuickActionsRow(
             }
         }
 
-        // Ask Kaze Button (Secondary White)
         Row(
             modifier = Modifier
                 .weight(1f)

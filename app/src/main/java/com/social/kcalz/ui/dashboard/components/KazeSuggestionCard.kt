@@ -24,7 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.social.kcalz.R
-import com.social.kcalz.data.model.KazeRecommendation
+import com.social.kcalz.domain.model.KazeRecommendation
 import com.social.kcalz.ui.theme.BlueLight
 import com.social.kcalz.ui.theme.BluePrimary
 import com.social.kcalz.ui.theme.NavyDark
@@ -44,7 +44,6 @@ fun KazeSuggestionCard(
             .background(color = NavySurface, shape = RoundedCornerShape(10.dp))
             .drawWithContent {
                 drawContent()
-                // Left Accent Border
                 drawRect(
                     color = borderPrimary,
                     topLeft = Offset.Zero,
@@ -56,7 +55,6 @@ fun KazeSuggestionCard(
         horizontalArrangement = Arrangement.spacedBy(9.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Kaze Avatar Icon
         Box(
             modifier = Modifier
                 .size(26.dp)
@@ -71,7 +69,6 @@ fun KazeSuggestionCard(
             )
         }
 
-        // Recommendation Text
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(3.dp)
@@ -91,7 +88,6 @@ fun KazeSuggestionCard(
             )
         }
 
-        // Chevron Right Icon
         Icon(
             painter = painterResource(id = R.drawable.ic_chevron_right),
             contentDescription = "Details",

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -29,12 +28,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.social.kcalz.R
-import com.social.kcalz.data.model.UserProfile
-import com.social.kcalz.ui.signup.kazePersonas
+import com.social.kcalz.domain.model.UserProfile
+import com.social.kcalz.domain.model.defaultKazePersonas
 import com.social.kcalz.ui.theme.BlueLight
 import com.social.kcalz.ui.theme.BluePrimary
 import com.social.kcalz.ui.theme.CreamBg
-import com.social.kcalz.ui.theme.CreamBorder
 import com.social.kcalz.ui.theme.NavyBg
 import com.social.kcalz.ui.theme.NavyDark
 import com.social.kcalz.ui.theme.NavyMuted
@@ -55,7 +53,6 @@ fun ProfileScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Header
         Text(
             text = "Profile",
             color = NavyDark,
@@ -63,7 +60,6 @@ fun ProfileScreen(
             fontWeight = FontWeight.Bold
         )
 
-        // User Profile Summary Card
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -106,7 +102,6 @@ fun ProfileScreen(
             }
         }
 
-        // Kaze Vibe Picker Section in Profile
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -147,9 +142,8 @@ fun ProfileScreen(
                 fontSize = 11.sp
             )
 
-            // Vibe selection tiles
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                kazePersonas.forEach { persona ->
+                defaultKazePersonas.forEach { persona ->
                     val isSelected = userProfile.selectedVibeId == persona.id
 
                     Row(

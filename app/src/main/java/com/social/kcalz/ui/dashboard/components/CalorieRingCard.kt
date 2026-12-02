@@ -24,8 +24,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.social.kcalz.data.model.DailyFuel
-import com.social.kcalz.data.model.MacroNutrient
+import com.social.kcalz.domain.model.DailyFuel
+import com.social.kcalz.domain.model.MacroNutrient
 import com.social.kcalz.ui.theme.BlueLight
 import com.social.kcalz.ui.theme.BluePrimary
 import com.social.kcalz.ui.theme.NavyBg
@@ -45,7 +45,6 @@ fun CalorieRingCard(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Header Row
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -66,13 +65,11 @@ fun CalorieRingCard(
             )
         }
 
-        // Calorie Ring Balance Section
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Calorie Ring Chart
             Box(
                 modifier = Modifier.size(120.dp),
                 contentAlignment = Alignment.Center
@@ -85,7 +82,6 @@ fun CalorieRingCard(
                 Canvas(modifier = Modifier.size(120.dp)) {
                     val strokePx = strokeWidth.toPx()
 
-                    // Background Track
                     drawArc(
                         color = trackColor,
                         startAngle = 0f,
@@ -94,7 +90,6 @@ fun CalorieRingCard(
                         style = Stroke(width = strokePx, cap = StrokeCap.Round)
                     )
 
-                    // Progress Arc
                     drawArc(
                         color = progressColor,
                         startAngle = -90f,
@@ -104,7 +99,6 @@ fun CalorieRingCard(
                     )
                 }
 
-                // Center Text Inside Ring
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -125,12 +119,10 @@ fun CalorieRingCard(
                 }
             }
 
-            // Consumed & Target Totals
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                // Consumed
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         text = "CONSUMED",
@@ -150,7 +142,6 @@ fun CalorieRingCard(
                     )
                 }
 
-                // Target
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         text = "DAILY TARGET",
@@ -168,7 +159,6 @@ fun CalorieRingCard(
             }
         }
 
-        // Macro Breakdown Row
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -178,7 +168,6 @@ fun CalorieRingCard(
             MacroPill(macro = dailyFuel.fats, modifier = Modifier.weight(1f))
         }
 
-        // Target Progress Bar
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(5.dp)
