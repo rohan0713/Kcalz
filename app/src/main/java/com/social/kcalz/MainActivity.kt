@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.social.kcalz.ui.dashboard.HomeScreen
 import com.social.kcalz.ui.login.LoginScreen
 import com.social.kcalz.ui.onboarding.OnboardingScreen
 import com.social.kcalz.ui.signup.BodyMetricsScreen
@@ -27,7 +28,8 @@ enum class Screen {
     SIGN_UP,
     GOAL_SETUP,
     BODY_METRICS,
-    KAZE_VIBE_PICKER
+    KAZE_VIBE_PICKER,
+    DASHBOARD
 }
 
 class MainActivity : ComponentActivity() {
@@ -51,6 +53,7 @@ class MainActivity : ComponentActivity() {
                         onFinishOnboarding = { currentScreen = Screen.LOGIN }
                     )
                     Screen.LOGIN -> LoginScreen(
+                        onLoginSuccess = { currentScreen = Screen.DASHBOARD },
                         onSignUpClick = { currentScreen = Screen.SIGN_UP }
                     )
                     Screen.SIGN_UP -> SignUpScreen(
@@ -67,9 +70,10 @@ class MainActivity : ComponentActivity() {
                         onBackClick = { currentScreen = Screen.GOAL_SETUP }
                     )
                     Screen.KAZE_VIBE_PICKER -> KazeVibePickerScreen(
-                        onFinishSetup = { currentScreen = Screen.LOGIN },
+                        onFinishSetup = { currentScreen = Screen.DASHBOARD },
                         onBackClick = { currentScreen = Screen.BODY_METRICS }
                     )
+                    Screen.DASHBOARD -> HomeScreen()
                 }
             }
         }
