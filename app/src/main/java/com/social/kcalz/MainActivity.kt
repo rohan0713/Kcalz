@@ -5,11 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.social.kcalz.ui.dashboard.HomeScreen
 import com.social.kcalz.ui.login.LoginScreen
+import com.social.kcalz.ui.navigation.ScreenRoute
 import com.social.kcalz.ui.onboarding.OnboardingScreen
 import com.social.kcalz.ui.signup.BodyMetricsScreen
 import com.social.kcalz.ui.signup.GoalSetupScreen
@@ -20,56 +21,87 @@ import com.social.kcalz.ui.theme.KcalzTheme
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
-enum class Screen {
-    SPLASH,
-    ONBOARDING,
-    LOGIN,
-    SIGN_UP,
-    GOAL_SETUP,
-    BODY_METRICS,
-    KAZE_VIBE_PICKER
-}
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             KcalzTheme {
-                var currentScreen by remember { mutableStateOf(Screen.SPLASH) }
+                val navController = rememberNavController()
 
-                LaunchedEffect(Unit) {
-                    delay(2000.milliseconds)
-                    if (currentScreen == Screen.SPLASH) {
-                        currentScreen = Screen.ONBOARDING
+                NavHost(
+                    navController = navController,
+                    startDestination = ScreenRoute.Splash.route
+                ) {
+                    composable(ScreenRoute.Splash.route) {
+                        SplashScreen()
+                        LaunchedEffect(Unit) {
+                            delay(2000.milliseconds)
+                            navController.navigate(ScreenRoute.Onboarding.route) {
+                                popUpTo(ScreenRoute.Splash.route) { inclusive = true }
+                            }
+                        }
                     }
-                }
 
-                when (currentScreen) {
-                    Screen.SPLASH -> SplashScreen()
-                    Screen.ONBOARDING -> OnboardingScreen(
-                        onFinishOnboarding = { currentScreen = Screen.LOGIN }
-                    )
-                    Screen.LOGIN -> LoginScreen(
-                        onSignUpClick = { currentScreen = Screen.SIGN_UP }
-                    )
-                    Screen.SIGN_UP -> SignUpScreen(
-                        onContinue = { currentScreen = Screen.GOAL_SETUP },
-                        onLoginClick = { currentScreen = Screen.LOGIN },
-                        onBackClick = { currentScreen = Screen.LOGIN }
-                    )
-                    Screen.GOAL_SETUP -> GoalSetupScreen(
-                        onContinue = { currentScreen = Screen.BODY_METRICS },
-                        onBackClick = { currentScreen = Screen.SIGN_UP }
-                    )
-                    Screen.BODY_METRICS -> BodyMetricsScreen(
-                        onContinue = { currentScreen = Screen.KAZE_VIBE_PICKER },
-                        onBackClick = { currentScreen = Screen.GOAL_SETUP }
-                    )
-                    Screen.KAZE_VIBE_PICKER -> KazeVibePickerScreen(
-                        onFinishSetup = { currentScreen = Screen.LOGIN },
-                        onBackClick = { currentScreen = Screen.BODY_METRICS }
-                    )
+                    composable(ScreenRoute.Onboarding.route) {
+                        OnboardingScreen(
+                            onFinishOnboarding = {
+                                navController.navigate(ScreenRoute.Login.route) {
+                                    popUpTo(ScreenRoute.Onboarding.route) { inclusive = true }
+                                }
+                            }
+                        )
+                    }
+
+                    composable(ScreenRoute.Login.route) {
+                        LoginScreen(
+                            onLoginSuccess = {
+                                navController.navigate(ScreenRoute.Dashboard.route) {
+                                    popUpTo(ScreenRoute.Login.route) { inclusive = true }
+                                }
+                            },
+                            onSignUpClick = {
+                                navController.navigate(ScreenRoute.SignUp.route)
+                            }
+                        )
+                    }
+
+                    composable(ScreenRoute.SignUp.route) {
+                        SignUpScreen(
+                            onContinue = { navController.navigate(ScreenRoute.GoalSetup.route) },
+                            onLoginClick = { navController.navigate(ScreenRoute.Login.route) },
+                            onBackClick = { navController.popBackStack() },
+                        )
+                    }
+
+                    composable(ScreenRoute.GoalSetup.route) {
+                        GoalSetupScreen(
+                            onContinue = { navController.navigate(ScreenRoute.BodyMetrics.route) },
+                            onBackClick = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(ScreenRoute.BodyMetrics.route) {
+                        BodyMetricsScreen(
+                            onContinue = { navController.navigate(ScreenRoute.KazeVibePicker.route) },
+                            onBackClick = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(ScreenRoute.KazeVibePicker.route) {
+                        KazeVibePickerScreen(
+                            onFinishSetup = {
+                                navController.navigate(ScreenRoute.Dashboard.route) {
+                                    popUpTo(ScreenRoute.Splash.route) { inclusive = true }
+                                }
+                            },
+                            onBackClick = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(ScreenRoute.Dashboard.route) {
+                        HomeScreen()
+                    }
                 }
             }
         }
