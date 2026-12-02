@@ -8,8 +8,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.social.kcalz.ui.chat.KazeChatScreen
 import com.social.kcalz.ui.dashboard.HomeScreen
 import com.social.kcalz.ui.login.LoginScreen
+import com.social.kcalz.ui.meallog.MealLogManualScreen
+import com.social.kcalz.ui.meallog.MealLogSnapScreen
 import com.social.kcalz.ui.navigation.ScreenRoute
 import com.social.kcalz.ui.onboarding.OnboardingScreen
 import com.social.kcalz.ui.signup.BodyMetricsScreen
@@ -100,7 +103,33 @@ class MainActivity : ComponentActivity() {
                     }
 
                     composable(ScreenRoute.Dashboard.route) {
-                        HomeScreen()
+                        HomeScreen(
+                            onLogMealClick = { navController.navigate(ScreenRoute.MealLogSnap.route) },
+                            onAskKazeClick = { navController.navigate(ScreenRoute.KazeChat.route) }
+                        )
+                    }
+
+                    composable(ScreenRoute.KazeChat.route) {
+                        KazeChatScreen(
+                            onBackClick = { navController.popBackStack() },
+                            onOpenSnapScreen = { navController.navigate(ScreenRoute.MealLogSnap.route) }
+                        )
+                    }
+
+                    composable(ScreenRoute.MealLogSnap.route) {
+                        MealLogSnapScreen(
+                            onBackClick = { navController.popBackStack() },
+                            onSwitchToManual = { navController.navigate(ScreenRoute.MealLogManual.route) },
+                            onMealLoggedSuccess = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(ScreenRoute.MealLogManual.route) {
+                        MealLogManualScreen(
+                            onBackClick = { navController.popBackStack() },
+                            onSwitchToSnap = { navController.navigate(ScreenRoute.MealLogSnap.route) },
+                            onMealLoggedSuccess = { navController.popBackStack() }
+                        )
                     }
                 }
             }

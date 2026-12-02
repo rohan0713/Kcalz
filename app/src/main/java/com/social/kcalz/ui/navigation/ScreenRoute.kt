@@ -9,4 +9,7 @@ sealed class ScreenRoute(val route: String) {
     data object BodyMetrics : ScreenRoute("body_metrics")
     data object KazeVibePicker : ScreenRoute("kaze_vibe_picker")
     data object Dashboard : ScreenRoute("dashboard")
+    data object KazeChat : ScreenRoute("kaze_chat")
+    data object MealLogSnap : ScreenRoute("meal_log_snap")
+    data object MealLogManual : ScreenRoute("meal_log_manual")
 }
